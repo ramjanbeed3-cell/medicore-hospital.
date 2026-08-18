@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-ink font-body antialiased;
+}
+
+::selection {
+  background-color: theme("colors.mint.light");
+  color: theme("colors.navy.dark");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.mint.DEFAULT");
+  outline-offset: 2px;
+}
+
+@layer components {
+  .input {
+    @apply border border-black/10 rounded-md px-3 py-2.5 text-sm outline-none focus:border-mint transition-colors;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
